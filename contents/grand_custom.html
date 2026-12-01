@@ -707,11 +707,11 @@
     notes: 'A self-loop is an edge that connects a node to itself. Multi-edges allow two nodes to be connected by more than one of the same type edge.'
   };
 
-  const BIPARTITE_GUIDELINE = {
+  const KPARTITE_GUIDELINE = {
     number: '3.5',
-    item: 'Bipartite',
+    item: 'K-partite',
     guideline: 'Report where edges can be located.',
-    notes: 'Given a multimode network (e.g., authors and papers), this item distinguishes a bipartite network (e.g., authors can only be connected to papers) from a multilevel network (e.g., authors can be connected to papers or to other authors).'
+    notes: 'Given a multimode network (e.g., authors and papers), this item distinguishes a k-partite network (e.g., authors can only be connected to papers) from a multilevel network (e.g., authors can be connected to papers or to other authors).'
   };
 
   const HYPERGRAPH_NOTES = 'In a hypergraph, a single edge can connect more than two nodes (e.g., co-authorship hypergraph where all authors of an article can be connected via a single edge).';
@@ -992,7 +992,7 @@
 
     const nonSimpleRowHtml = rowHtml(NONSIMPLE_GUIDELINE, { show: nonSimpleEdgesInput.checked });
 
-    const bipartiteRowHtml = rowHtml(BIPARTITE_GUIDELINE, { show: multiEntityNodesInput.checked });
+    const kpartiteRowHtml = rowHtml(KPARTITE_GUIDELINE, { show: multiEntityNodesInput.checked });
 
     const hypergraphGuideline = showPluralNetwork ? HYPERGRAPH_MULTI_GUIDELINE : HYPERGRAPH_SINGLE_GUIDELINE;
     const hypergraphRowHtml = rowHtml(hypergraphGuideline, { show: hypergraphEdgesInput.checked });
@@ -1063,7 +1063,7 @@
         ${directionRowHtml}
         ${weightRowHtml}
         ${nonSimpleRowHtml}
-        ${bipartiteRowHtml}
+        ${kpartiteRowHtml}
         ${hypergraphRowHtml}
         ${numberRowHtml}
         ${symmetrizedRowHtml}
