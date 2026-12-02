@@ -1025,7 +1025,7 @@
       { label:'Source', value: networkInputs.dataSource.value, link:false },
       { label:'Location', value: networkInputs.location.value, link:false },
       { label:'Time', value: networkInputs.time.value, link:false },
-      { label:'Available at', value: networkInputs.availability.value, link:true, wrap:true },
+      { label:'Available at', value: networkInputs.availability.value, link:true, doi:true, stripScheme:true, wrap:true },
       { label:'Details in', value: networkInputs.citation.value, link:true, doi:true, wrap:true }
     ];
     const ethicsApproved = networkInputs.ethicsApproval.checked;
@@ -1037,13 +1037,16 @@
         // in a doi.org link), show just the DOI and link through the
         // doi.org resolver, rather than displaying whatever the user typed.
         const doi = f.doi ? extractDoi(typed) : null;
-        const raw = doi || typed;
+        // Displayed text: bare DOI if one was given; otherwise, for
+        // fields flagged stripScheme (Availability), the URL without
+        // its leading http(s):// — the link target still keeps it.
+        const raw = doi || (f.stripScheme ? typed.replace(/^https?:\/\//i, '') : typed);
         return {
           label: f.label,
           raw,
           wrap: !!f.wrap,
           link: f.link,
-          href: doi ? ('https://doi.org/' + doi) : (f.link ? safeHref(raw) : null),
+          href: doi ? ('https://doi.org/' + doi) : (f.link ? safeHref(typed) : null),
           badge: f.label === 'Source' && ethicsApproved
         };
       });
