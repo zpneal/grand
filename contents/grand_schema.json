@@ -1,0 +1,806 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "data",
+    "nodes",
+    "edges",
+    "transformations"
+  ],
+  "if": {
+    "properties": {
+      "data": {
+        "properties": {
+          "data": {
+            "properties": {
+              "condition": {
+                "const": "empirical"
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "then": {
+    "properties": {
+      "nodes": {
+        "required": [
+          "boundary",
+          "missing"
+        ],
+        "properties": {
+          "boundary": {
+            "pattern": "\\S"
+          },
+          "missing": {
+            "required": [
+              "condition"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "nodes"
+    ]
+  },
+  "properties": {
+    "project_name": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "enum": [
+                "empirical",
+                "synthetic"
+              ]
+            },
+            "data": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "condition",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        "ethics": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "ethics": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "ethics"
+            ],
+            "properties": {
+              "ethics": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "multiple": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "multiple": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "multiple"
+            ],
+            "properties": {
+              "multiple": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "location": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "time": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "availability": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "\\S"
+        },
+        "citation": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "citation": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "citation"
+            ],
+            "properties": {
+              "citation": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "data",
+        "ethics",
+        "multiple",
+        "citation",
+        "availability"
+      ],
+      "if": {
+        "properties": {
+          "data": {
+            "properties": {
+              "condition": {
+                "const": "empirical"
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "then": {
+        "required": [
+          "location",
+          "time"
+        ],
+        "properties": {
+          "location": {
+            "pattern": "\\S"
+          },
+          "time": {
+            "pattern": "\\S"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "\\S"
+        },
+        "size": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "\\S"
+        },
+        "boundary": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "missing": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "missing": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "missing"
+            ],
+            "properties": {
+              "missing": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "degree": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "degree": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "degree"
+            ],
+            "properties": {
+              "degree": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "nodes",
+        "size",
+        "degree"
+      ],
+      "additionalProperties": false
+    },
+    "edges": {
+      "type": "object",
+      "properties": {
+        "edges": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "\\S"
+        },
+        "direction": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "enum": [
+                "directed",
+                "undirected"
+              ]
+            },
+            "direction": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": "directed"
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "direction"
+            ],
+            "properties": {
+              "direction": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "weight": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "enum": [
+                "unweighted",
+                "weighted",
+                "signed"
+              ]
+            },
+            "weight": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "enum": [
+                  "weighted",
+                  "signed"
+                ]
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "weight"
+            ],
+            "properties": {
+              "weight": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "nonsimple": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "nonsimple": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "nonsimple"
+            ],
+            "properties": {
+              "nonsimple": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "kpartite": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "kpartite": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "kpartite"
+            ],
+            "properties": {
+              "kpartite": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "hypergraph": {
+          "type": "boolean"
+        },
+        "number": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "edges",
+        "direction",
+        "weight",
+        "nonsimple",
+        "kpartite",
+        "hypergraph",
+        "number"
+      ],
+      "additionalProperties": false
+    },
+    "transformations": {
+      "type": "object",
+      "properties": {
+        "symmetrized": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "symmetrized": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "symmetrized"
+            ],
+            "properties": {
+              "symmetrized": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "dichotomized": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "dichotomized": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "dichotomized"
+            ],
+            "properties": {
+              "dichotomized": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "projected": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "projected": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "projected"
+            ],
+            "properties": {
+              "projected": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "excluded": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "excluded": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "excluded"
+            ],
+            "properties": {
+              "excluded": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "aggregated": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "aggregated": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "aggregated"
+            ],
+            "properties": {
+              "aggregated": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "imputed": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "type": "boolean"
+            },
+            "imputed": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "condition"
+          ],
+          "if": {
+            "properties": {
+              "condition": {
+                "const": true
+              }
+            },
+            "required": [
+              "condition"
+            ]
+          },
+          "then": {
+            "required": [
+              "imputed"
+            ],
+            "properties": {
+              "imputed": {
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "symmetrized",
+        "dichotomized",
+        "projected",
+        "excluded",
+        "aggregated",
+        "imputed"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
