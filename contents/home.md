@@ -11,7 +11,7 @@ The **G**uidelines for **R**eporting **A**bout **N**etwork **D**ata (GRAND) aim 
 
 <i class="bi bi-file-person-fill"></i> [Get guidelines customized for *your* data](https://zpneal.github.io/grand/contents/grand_custom.html)
 
-<i class="bi bi-filetype-json"></i> [Generate/validate a GRAND-compliant JSON](https://zpneal.github.io/grand/contents/grand_json.html)
+<i class="bi bi-filetype-json"></i> [Generate/validate a GRAND-compliant JSON](https://zpneal.github.io/grand/contents/grand_json.html)  <small>[(view the schema)](https://zpneal.github.io/grand/contents/grand_schema.json)</small>
 
 <i class="bi bi-table"></i> [Create a "Network Facts" summary table](https://zpneal.github.io/grand/contents/grand_label.html)
 
