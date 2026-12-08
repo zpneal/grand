@@ -9,7 +9,7 @@ The **G**uidelines for **R**eporting **A**bout **N**etwork **D**ata (GRAND) aim 
 
 **Helpful Tools**
 
-<i class="bi bi-file-person-fill"></i> [Get guidelines for *your* data](https://zpneal.github.io/grand/contents/grand_custom.html)
+<i class="bi bi-file-person-fill"></i> [Get guidelines customized for *your* data](https://zpneal.github.io/grand/contents/grand_custom.html)
 
 <i class="bi bi-filetype-json"></i> [Generate/validate a GRAND-compliant JSON](https://zpneal.github.io/grand/contents/grand_json.html)
 
