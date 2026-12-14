@@ -277,6 +277,20 @@
   .lib-warning[hidden]{
     display:none;
   }
+  /* Labeled counter (Networks / Waves) in the Multiple row */
+  .counter-field{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .row .counter-field label{
+    flex:0 0 auto;
+    font-size:13px;
+  }
+  .row .counter-field input{
+    flex:0 0 72px;
+    text-align:left;
+  }
   .unit{
     flex:0 0 auto;
     font-size:11px;
@@ -720,9 +734,9 @@
       <aside class="examples-box">
         <p class="examples-title">Examples</p>
         <ul>
-          <li><a href="https://grand-statement.org/contents/grand_label.html#s=N4IgdgpgLg7g9gJwNYDkCGBbCIBcIBaaAxgBZoICeABANLlpQRUDCANgK4BGIANCACYM0AZTjsERbHgDynAM4QEANwYBLOGF4hoJVUTkBBAA5GEcFa1wAzNKwV9WcImo24QBrAj1owVAKpgqkqKcqpQFFpQqlhuAIwAnADsAAxUALRUCYkATFoY7KxRRqwQAGq27FIgeQVFJQFhbjBowXJaLWiqrGicXWEReCRQUEZyOAD04-xwqgB0iADm47HJsysAHABs4wBW5LMAzAezACyHm9lJAKy5fERhLpqDw6MTUzPzCEsra8lbu-sjqdzpdEjdImk5BQMFgoF4AF4QfjWWz2EBQNL8PQkOBQOAYVSI5E4Gx2CB8DGmOA7CBERjE0lojEQAAeRA4-CRuDhlQpaTQCwWCAgCwYXJJqPJ6LS0SM7HpKLJd0hEFYVkccFGirRRDS+UKqiRCwgbQlSpAuoJclCYAWgigaG1Ut1nKFEFpGjkcM6YCgpsZzrSJAoRkURpNTr4YDgnIAKiGIMwxL7cLEozGIABZCA+VS22JuNhcKhYDCcEJaaOclDsMuKAt4A4nSsZ7O5225PAt6u18sITvVdOctuBW0HNzdiA1usIcddvjh+OhpPsFM4NPafjGkd5hYNkAoDRpdnFvOMBDEKKerTh6d9-eJdY3rcQAAiqmFdPUYH3ASxn4VBcXwAdQgVQFiGXd91A8Chi5IDtxzUcFgHZ9jTvRRUIQt8P1pK8wCwzdjRgiCog7CdsJ3McKKIqde0UOdB1o98AO-Ri0IgEjIOorsAF8gA">Small unipartite network</a></li>
-          <li><a href="https://grand-statement.org/contents/grand_label.html#s=N4IgdgpgLg7g9gJwNYDkCGBbCIBcIXQBmANgJYAeABAAoKkBe2ANCACZpRoDKcArggGNseEC2gALUgIDOAQQAO8hHABuaYrkLrpEFsTgCOpOGFz4iZKvOIdCiDKJBRSWMwCYADB4BsjjL2JnawgANXVeYRA-AKDiCABVMFIoMxg0FQhpR3S0UhsAIzzkgE8zcSgoeWkcAHoamAaAOiQ0AHNWuMaBOAwa9k4dKGkayCgSCgBaUjABEYtJpQYICf60AH4dOIEoAF4AJQBRWQARAFkDxwFkoxMyiqravrhSRsRWmoBGD0avgA4PGoeACcAGYQW4ACz-RqeL4-DwAdhBQIRvwRjigE2kxQwWCgdEYrE02l0ThWUnEcCgPSWRJwWmIOhYmKUcAAVhBthA6QymWSIOQBMReKxucTGaTMW1WggIK0OGL6STmVMMPJeFBFbzSQIsRBiCQ4HAquK+br-IFSNzWplTTqJhhSNJpNNWqs7SxdaKZRBOSZpPjcmAhh6QLrxMV5BBZawbVklRKWGA4KKACqRiAAYT4wdwbiTKYgpwgaCSYFaHzM8R0CCyBdFKF4GHy0creChHiYH1+QMcydFxdLrrcZlOqitdfAhcbzejI7wHwRTARCI8fcLg7LrRBZnXDabLYQO5EYljEHTUezvFzOA+p5tm9dbZAeyM5cn1ogM8Pz6+nY7TAAKyIo4n7HKQsrbMYYDPokrAQZympEveEAAOoQKQrTlE+ZjoZh5Riihj7lvOUQod+c67ih4GQc4JikaBZ54VhzgkVRICfsR27sZ+FFHjxZ40Yh0HHmRHFMRhLGuqJIAAL5AA">Large bipartite network</a></li>
-          <li><a href="https://grand-statement.org/contents/grand_label.html#s=N4IgdgpgLg7g9gJwNYDkCGBbCIBcIAqEEYaA5hAAQBiCAlsQCYDOFaYDFAMrQGYRNQAngBtKAZSgBXBoJAAaEAzRQ0YuJIQBjbHjEaAbhFkLoAC1qamAQQAONhHH1phuHs6YQFwuJuW04YLggYpqmcHDCFLRgFFCmlADq-FAUcDwUIXBQwmwM8iBQtFhBAIwAnGUArBQAtBTlZQDs+RiSwoU2ogBqzpI6IADMLW0dogCqYLRQQTBohkz5c2i0OQBGK1OyeKZQUDZMOAD0hzCnAHQCykxncAAeZ2iaZ5JIhwB+TJMAVgwQCEyHJj0EiAyoABgA+koVGcdhh8popn4AqUwWcSmCAEyNQ4lABsJQALDVMZjCSUzpj0WdCQAOfJQGpMQQYLBQOgALwgeRwbmEHgUjIYFjCUDgGFoXJ5fIFBRq9jgXwgmig3Nc7k8cogt00wmkapw7L6gpqZFICAgpGUBplmsZRRsklV0o1Ck0TIgwh43jg+3V-M17ta7XoDHIC15rpAQdoTCBYFI0LQ-tl7t+5qImgCAgQyzAUAjRsDNVMghsf254ZTmrAcF++DLEAAwup87gSgpa78ALIQNjRUglIIAcVoCH5+S7EBQkgwqz+Q7w4MndYgvf7CcxQRXvxnc7+W7wO7XfcmCaGR87q7384QF5A+UrEAb5ZbkjbOA7ICf67Pg6CNDAsw5g2I+YbTrOt6LiAJQlAMcj1PiCElKSYHkAAImOyqFAE0GYRaKpqiY4FJLQpA7AO0ETDAEBkTsRHfuBv4DoeD7EeQN4Htu7EQPh2H+GArFoRApHkYUm7cYx5DMeeklPpxd5yeBfEqgJ97CaJFGyUeAC+QA">Longitudinal panel</a></li>
+          <li><a href="https://grand-statement.org/contents/grand_label.html#s=N4IgdgpgLg7g9gJwNYDkCGBbCIBcIBaaAxgBZoICeABANLlpQRUDCANgK4BGIANCACYM0AZTjsERbHgDynAM4QEANwYBLOGF4hoJVUTkBBAA5GEcFa1wAzNKwV9WcImo24QBrAj1owVAKpgqkqKcqpQFFpQqlhuAIwAnADsAAxUALRUCYkATFoY7KxRRqwQKNDwyHJxeQVFJQDqaMFVeLFaTWiqrGicXWEReCRQUEZyOAD04-xwqgB0iADm47HJsysAHABs4wBW5LMAzAezACyHm9lJAKy5fERhLpqDw6MTUzPzCEsra8lbu-sjqdzpdEjdImk5BQMFgoF4AF4QfjWWz2EBQNL8PQkOBQOAYVSI5E4Gx2CB8DGmOA7CBERjE0lojEQAAeRA4-CRuDh7HJ6LSaAWCwQEAWDC5JNRfIx0SM7HpKLJd0hEFYVkccFGirRRDS+UKqiRCwgLUZfN1BLkoTAC0EUDQ2vNmNFItpGjkcM6YCgpqlypIFCMiiNJsdfDAcE5ABVAxBmGJvbhYuHIxAALIQHyqG1tPBsLhULAYTghLQRzkodjFxS5kAHE5l1MZrM23J4RsVqslhBtkAd9OZwI2g5ufuV6sIEftvghmNB+PsRM4ZPafjG5tDha1lAaNLsgvZxgIYhRd1aEPj7u1xLrc9riAAEVUIrp6jAtYCWJfCpn9-qEFUBYhmzLc3H-QChi5X910HEDezvY1L0UeDoMfZ9aVPMAUNXY1wKAqJW1HVCNxAqc+1QpDJyInC0O-N8yIQiA8OA4dRwAXyAA">Small unipartite network</a></li>
+          <li><a href="https://grand-statement.org/contents/grand_label.html#s=N4IgdgpgLg7g9gJwNYDkCGBbCIBcIXQBmANgJYAeABAAoKkBe2ANCACZpRoDKcArggGNseEC2gALUgIDOAQQAO8hHABuaYrkLrpEFsTgCOpOGFz4iZKvOIdCiDKJBRSWMwCYADB4BsjjL2JnawgCWEQkaTMARj8AoOIIAHU0FQhIvBiWFLRSGwAjXNIoAE8zcSgoeWkcAHoamAaAOiQ0AHNWhMaBOAwa9k4dKGkayCgSCgBaUjABEYtJpQYICf60AH4dBIEoAF4AJQBRWQARAFkDxwEioxMyiqravrhSRsRWmqiPRs+ADg8ajwATgAzMC3AAWP6NTyfb4eADswMB8J+8McUAm0mKGCwUDojFYmm0uicKyk4jgUB6S0JOC0xB0LAxSjgACsINsILT6YzSRByAJiLxWFyiQySRi2q0EBBWhxRXTiUyphh5LwoAqeSSBJiIMQSHA4FUxbydf5AqQua00ibtRMMKRpNJpq1VraWDqRdKIByTNI8TkwEN3SAdeJivIIDLWNb0lqWGA4CKACoRiAAYT4QdwbgTSYgpwgaDALpieAAqjoEJE8yKULwMHko2WQJCPEwoj9AY5EyLC8WXW4zKdVJaa+B8-XG1Ghxl4Ux4fCPD38-2S2BWsCzCu6w2mwgtyIxDGIKnI5neNmcFFj9a16WzHsjBvx1aQnvm9EvEw20wAKwIo4b7HKQMrbMYYAtuWYCsKBHIaoSt5JBApCtOUD54IkKFoQhQEnveG6ziAeHWlO+5ESREAgWBzgmBRSFYah6GEduSEEZurEgG+ZFRoexFIdR8EQXxlGMThLoiQAvkAA">Large bipartite network</a></li>
+          <li><a href="https://grand-statement.org/contents/grand_label.html#s=N4IgdgpgLg7g9gJwNYDkCGBbCIBcIAqEEYaA5hAAQBiCAlsQCYDOFaYDFAMrQGYRNQAngBtKAZSgBXBoJAAaEAzRQ0YuJIQBjbHjEaAbhFkLoAC1qamAQQAONhHH1phuHs6YQFwuJuW04YLggYpqmcHDCFLRgFFCmlADq-FAUcDwUIXBQwmwM8iBQtFhBAIwAnGUArBQAtBTlZQDs+RiSwoU2oijQ8MhMpS1tHaIJaIb9eADM+WNotDkARvO0QkGmUFA2TDgA9DswBwB0AspMh3AAHodomoeSSDsAfkxgtABWDBAITDtM9CS-SoABgA+koVId1hh8poVn4AqUgYcSkCAEyNHYlABsJQALDVUajcSVDqjkYdcQAOfJQGpMQQYLBQOgALwgeRwbmEHgUtIYFjCUDgGFobI5XJ5BRq9jgbwgmig7Nc7k8UogF00wmkSpwzMkqtpZFICAgpGUOolBpqRRskkV4pVCk0dIgwh43jgW2V3NVzta7XoDHIE0tTpqIqYfzApHBaG9kudn2NRE0AQECDmYCgEz1vpqpkENi+7OD8dVYDgn3whYgAGF1FncCUFBXPgBZCBsaKkEpBADitAQ3PyrYgKEkGAWX17eGBI8rEA7XejqKC88+48nX1XeHXi87r2j013LYXm6nCGPIHyJYg1aL9ckjZwzZAt6Xh57QRo-2Y5hsN5BmOE4XjOIAlCUkxyPU2LQSUhKAeQAAig7yoUARgShJoKkqJhAUktCkOs3ZgQAqmAMAQIR6y4W+QEft2O7Xnh5Dntua4sRAWFof4YBMYhEAEURhQrhxdHkAxR5ibebGXtJQHcQqvFXgJQnEVJu4AL5AA">Longitudinal panel</a></li>
         </ul>
       </aside>
     </div>
@@ -787,12 +801,14 @@
             <span class="leader"></span>
           </div>
           <div class="row-value">
-            <input type="number" id="multipleValue" style="text-align:left;">
-            <select id="multipleUnit">
-              <option value="waves">waves</option>
-              <option value="networks">networks</option>
-              <option value="ego networks">ego networks</option>
-            </select>
+            <div class="counter-field">
+              <label for="multipleNetworks">Networks</label>
+              <input type="number" id="multipleNetworks" min="1" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="counter-field">
+              <label for="multipleWaves">Waves</label>
+              <input type="number" id="multipleWaves" min="1" step="1" value="1" inputmode="numeric">
+            </div>
           </div>
         </div>
         <div class="row">
@@ -952,7 +968,7 @@
   if(!PDF_LIB_OK) disableForMissingLib('downloadBtn', 'pdfLibWarning', 'PDF export (jsPDF)');
   if(!LZ_LIB_OK) disableForMissingLib('shareBtn', 'shareLibWarning', 'share-link compression (LZString)');
 
-  const networkFieldIds = ['networkName','dataSource','ethicsApproval','location','time','multipleValue','multipleUnit','availability','citation'];
+  const networkFieldIds = ['networkName','dataSource','ethicsApproval','location','time','multipleNetworks','multipleWaves','availability','citation'];
 
   const transformOptions = [
     { id:'t-symmetrized', label:'Symmetrized' },
@@ -1010,6 +1026,12 @@
     return m ? m[1] : null;
   }
 
+  // Reads a counter input as a positive integer (anything else -> 1).
+  function readCount(el){
+    const n = Math.floor(Number(el.value));
+    return n >= 1 ? n : 1;
+  }
+
   // Pulls every field out of the form and returns the derived, ready-to-
   // render data (which rows exist, inline-mode flags, etc). Both the
   // on-screen preview (render, below) and the PDF export use this same
@@ -1017,9 +1039,15 @@
   function gatherLabelData(){
     const networkName = networkInputs.networkName.value || '';
 
-    const multipleNum = parseFloat(networkInputs.multipleValue.value);
-    const multipleValid = !isNaN(multipleNum) && multipleNum > 1;
-    const multipleUnitText = networkInputs.multipleUnit.value || 'waves';
+    // Networks / Waves counters: positive integers, default 1.
+    // Nothing is added to the label when both are 1.
+    const networksN = readCount(networkInputs.multipleNetworks);
+    const wavesN = readCount(networkInputs.multipleWaves);
+    let multipleText = '';
+    if(networksN > 1 && wavesN > 1) multipleText = `${wavesN} waves of ${networksN} networks`;
+    else if(networksN > 1) multipleText = `${networksN} networks`;
+    else if(wavesN > 1) multipleText = `${wavesN} waves`;
+    const multipleValid = multipleText !== '';
 
     const networkFieldDefs = [
       { label:'Source', value: networkInputs.dataSource.value, link:false },
@@ -1068,7 +1096,7 @@
     if(edgeTypeDefs[0].weighting !== '') edgeInlineMeta.push(edgeTypeDefs[0].weighting);
 
     return {
-      networkName, multipleValid, multipleNum, multipleUnitText,
+      networkName, multipleValid, multipleText,
       networkRows,
       nodeRows, nodeInlineMode, nodeType1: nodeTypeDefs[0],
       edgeRows, edgeInlineMode, edgeType1: edgeTypeDefs[0], edgeInlineMeta,
@@ -1232,7 +1260,7 @@
       title: () => `<h1 class="nf-title">Network Facts</h1>`,
       name: () => `
         <p class="nf-servsize"><span class="sr-only">Network name: </span><span>${esc(d.networkName)}</span></p>
-        ${d.multipleValid ? `<p class="nf-multiple">${esc(String(d.multipleNum))} ${esc(d.multipleUnitText)}</p>` : ''}`,
+        ${d.multipleValid ? `<p class="nf-multiple">${esc(d.multipleText)}</p>` : ''}`,
       barAfterName: () => `<div class="nf-thick"></div>`,
       nodes: () => `${nodeTitleHtml}${nodeBodyHtml}`,
       barAfterNodes: () => `<div class="nf-thin"></div>`,
@@ -1274,6 +1302,16 @@
   networkFieldIds.forEach(id => {
     const evt = (networkInputs[id].type === 'checkbox' || networkInputs[id].tagName === 'SELECT') ? 'change' : 'input';
     networkInputs[id].addEventListener(evt, render);
+  });
+
+  // Counters accept positive integers only: block characters that make
+  // a number input non-integer/negative, and snap to a valid value on commit.
+  ['multipleNetworks','multipleWaves'].forEach(id => {
+    const el = networkInputs[id];
+    el.addEventListener('keydown', e => {
+      if(['-','+','e','E','.',','].includes(e.key)) e.preventDefault();
+    });
+    el.addEventListener('change', () => { el.value = readCount(el); render(); });
   });
 
   // ---------- LIGHTWEIGHT DOI/URL CHECK (availability & citation) ----------
@@ -1546,6 +1584,19 @@
       if(el.type === 'checkbox') el.checked = !!state[id];
       else el.value = state[id] || '';
     });
+    // Older share links stored a single count + unit; map them onto the
+    // two counters.
+    if('multipleValue' in state){
+      const n = Math.floor(Number(state.multipleValue));
+      networkInputs.multipleNetworks.value = 1;
+      networkInputs.multipleWaves.value = 1;
+      if(n > 1){
+        if(state.multipleUnit === 'waves') networkInputs.multipleWaves.value = n;
+        else networkInputs.multipleNetworks.value = n;
+      }
+    }
+    networkInputs.multipleNetworks.value = readCount(networkInputs.multipleNetworks);
+    networkInputs.multipleWaves.value = readCount(networkInputs.multipleWaves);
     transformOptions.forEach(t => {
       if(t.id in state) transformInputs[t.id].checked = !!state[t.id];
     });
@@ -1625,7 +1676,7 @@
     containsOptions.forEach(t => containsInputs[t.id].checked = false);
     networkFieldIds.forEach(id => {
       if(networkInputs[id].type === 'checkbox') networkInputs[id].checked = false;
-      else if(id === 'multipleUnit') networkInputs[id].value = 'waves';
+      else if(id === 'multipleNetworks' || id === 'multipleWaves') networkInputs[id].value = '1';
       else networkInputs[id].value = '';
     });
     nodeManager.reset();
@@ -1836,7 +1887,7 @@
         name: () => {
           wrappedBlock(pdf, draw, d.networkName, F_NAME, 'bold', NAME_LINE_H);
           if(d.multipleValid){
-            wrappedBlock(pdf, draw, `${d.multipleNum} ${d.multipleUnitText}`, F_MULT, 'normal', MULT_H);
+            wrappedBlock(pdf, draw, d.multipleText, F_MULT, 'normal', MULT_H);
           }
         },
         barAfterName: () => {
