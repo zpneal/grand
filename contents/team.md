@@ -5,7 +5,7 @@ Kathleen Carley (Carnegie Mellon University) | Miranda Lubbers (Autonomous Unive
 Noshir Contractor (Northwestern University) | Jennifer Watling Neal (Michigan State University)
 Manlio De Domenico (University of Padua) | Francisca Ortiz (Universidad Mayor, Chile)
 James Hollway (Geneva Graduate Institute) | Tiago Peixoto (Interdisciplinary Transformation University Austria)
-Joe Labianca (University of Massachussets - Amherst) | Bernice Pescosolido (Indiana University)
+Joe Labianca (University of Massachusetts - Amherst) | Bernice Pescosolido (Indiana University)
 Nicholas Landry (University of Virginia) | Christina Prell (University of Groningen)
 David Lazer (Northeastern University) | Andrea Sofia Teixeira (Northeastern University - London)
 

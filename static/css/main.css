@@ -111,3 +111,51 @@ section .main-body{
 }
 
 
+
+/* Buttons: two per row on phones, four on wider screens */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 768px) {
+    .tiles { grid-template-columns: repeat(4, 1fr); }
+}
+
+.tile {
+    display: block;
+    padding: 16px 10px;
+    border-radius: 10px;
+    background: var(--h-title-color);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: transform 0.15s, box-shadow 0.15s, outline-color 0.15s;
+    outline: 4px solid transparent;
+    outline-offset: 3px;
+}
+
+.tile .bi {
+    display: block;
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+a.tile:hover,
+a.tile:focus-visible,
+a.tile:active {
+    color: #fff;
+    outline-color: #f5a623;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.tile-off {
+    background: #e4e5ea;
+    color: #5d606b;
+}
